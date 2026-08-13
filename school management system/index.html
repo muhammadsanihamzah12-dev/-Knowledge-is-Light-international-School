@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>knowledge is light</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+    <!-- ============================= -->
+    <!-- SIDEBAR -->
+    <!-- ============================= -->
+
+    <aside class="sidebar">
+
+        <h2>Knowledge is Light international School</h2>
+
+
+        <button onclick="showPage('dashboard')">
+            Dashboard
+        </button>
+
+
+        <button onclick="showPage('students')">
+            Students
+        </button>
+
+
+        <button onclick="showPage('fees')">
+            Fees
+        </button>
+
+
+        <button onclick="showPage('attendance')">
+            Attendance
+        </button>
+
+
+        <button onclick="showPage('results')">
+            Results
+        </button>
+
+    </aside>
+
+
+
+    <!-- ============================= -->
+    <!-- MAIN -->
+    <!-- ============================= -->
+
+    <main class="main">
+
+
+        <!-- ============================= -->
+        <!-- HEADER -->
+        <!-- ============================= -->
+
+        <header>
+
+            <div>
+
+                <h1>
+                    Knowledge is Light international School
+                </h1>
+
+                <p>
+                    Manage students, fees and attendance
+                </p>
+
+            </div>
+
+
+            <div class="admin">
+
+                Administrator
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ============================= -->
+        <!-- DASHBOARD -->
+        <!-- ============================= -->
+
+        <section
+            id="dashboard"
+            class="page"
+        >
+
+            <h2>
+                Dashboard
+            </h2>
+
+
+            <div class="cards">
+
+
+                <!-- STUDENTS -->
+
+                <div class="card">
+
+                    <div class="icon">
+                        Students
+                    </div>
+
+                    <h3>
+                        Total Students
+                    </h3>
+
+                    <p id="totalStudents">
+                        0
+                    </p>
+
+                </div>
+
+
+
+                <!-- FEES -->
+
+                <div class="card">
+
+                    <div class="icon">
+                        Fees
+                    </div>
+
+                    <h3>
+                        Fees Collected
+                    </h3>
+
+                    <p id="feesCollected">
+                        ₦0
+                    </p>
+
+                </div>
+
+
+
+                <!-- TEACHERS -->
+
+                <div class="card">
+
+                    <div class="icon">
+                        Teachers
+                    </div>
+
+                    <h3>
+                        Total Teachers
+                    </h3>
+
+                    <p id="totalTeachers">
+                        0
+                    </p>
+
+                </div>
+
+
+
+                <!-- ATTENDANCE -->
+
+                <div class="card">
+
+                    <div class="icon">
+                        Attendance
+                    </div>
+
+                    <h3>
+                        Attendance Rate
+                    </h3>
+
+                    <p id="attendance">
+                        0%
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- RECENT STUDENTS -->
+
+            <div class="section-box">
+
+                <h2>
+                    Recent Students
+                </h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Name
+                                </th>
+
+                                <th>
+                                    Class
+                                </th>
+
+                                <th>
+                                    Parent
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="recentStudents">
+
+                            <tr>
+
+                                <td colspan="4">
+                                    No students available.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- STUDENTS -->
+        <!-- ============================= -->
+
+        <section
+            id="students"
+            class="page hidden"
+        >
+
+            <h2>
+                Student Management
+            </h2>
+
+
+
+            <!-- STUDENT FORM -->
+
+            <div class="section-box">
+
+                <h2>
+                    Add New Student
+                </h2>
+
+
+                <div class="student-form">
+
+
+                    <!-- STUDENT ID -->
+
+                    <div>
+
+                        <label for="studentId">
+                            Student ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentId"
+                            placeholder="Enter student ID"
+                        >
+
+                    </div>
+
+
+
+                    <!-- NAME -->
+
+                    <div>
+
+                        <label for="studentName">
+                            Student Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter student name"
+                        >
+
+                    </div>
+
+
+
+                    <!-- AGE -->
+
+                    <div>
+
+                        <label for="studentAge">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="studentAge"
+                            placeholder="Enter age"
+                            min="1"
+                        >
+
+                    </div>
+
+
+
+                    <!-- GENDER -->
+
+                    <div>
+
+                        <label for="studentGender">
+                            Gender
+                        </label>
+
+                        <select id="studentGender">
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- CLASS -->
+
+                    <div>
+
+                        <label for="studentClass">
+                            Class
+                        </label>
+
+                        <select id="studentClass">
+
+                            <option value="">
+                                Select class
+                            </option>
+
+                            <option value="JSS 1">
+                                JSS 1
+                            </option>
+
+                            <option value="JSS 2">
+                                JSS 2
+                            </option>
+
+                            <option value="JSS 3">
+                                JSS 3
+                            </option>
+
+                            <option value="SS 1">
+                                SS 1
+                            </option>
+
+                            <option value="SS 2">
+                                SS 2
+                            </option>
+
+                            <option value="SS 3">
+                                SS 3
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- PARENT -->
+
+                    <div>
+
+                        <label for="parentName">
+                            Parent / Guardian
+                        </label>
+
+                        <input
+                            type="text"
+                            id="parentName"
+                            placeholder="Enter parent name"
+                        >
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div>
+
+                        <label for="parentPhone">
+                            Parent Phone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="parentPhone"
+                            placeholder="Enter phone number"
+                        >
+
+                    </div>
+
+
+
+                    <!-- SCHOOL FEE -->
+
+                    <div>
+
+                        <label for="schoolFee">
+                            School Fee
+                        </label>
+
+                        <input
+                            type="number"
+                            id="schoolFee"
+                            placeholder="Enter school fee"
+                            min="0"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button
+                        class="save-btn"
+                        onclick="addStudent()"
+                    >
+                        Add Student
+                    </button>
+
+
+                    <button
+                        class="clear-btn"
+                        onclick="clearForm()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchStudent"
+                    placeholder="Search students by name or ID..."
+                    onkeyup="displayStudents()"
+                >
+
+            </div>
+
+
+
+            <!-- STUDENT TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Age
+                            </th>
+
+                            <th>
+                                Gender
+                            </th>
+
+                            <th>
+                                Class
+                            </th>
+
+                            <th>
+                                Parent
+                            </th>
+
+                            <th>
+                                Phone
+                            </th>
+
+                            <th>
+                                School Fee
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- FEES -->
+        <!-- ============================= -->
+
+        <section
+            id="fees"
+            class="page hidden"
+        >
+
+            <h2>
+                Fees Management
+            </h2>
+
+
+
+            <div class="section-box">
+
+
+                <div class="fee-form">
+
+
+                    <!-- STUDENT -->
+
+                    <div>
+
+                        <label for="feeStudent">
+                            Student
+                        </label>
+
+                        <select
+                            id="feeStudent"
+                            onchange="loadStudentFee()"
+                        >
+
+                            <option value="">
+                                Select student
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- TOTAL FEE -->
+
+                    <div>
+
+                        <label for="totalFee">
+                            Total School Fee
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalFee"
+                            readonly
+                        >
+
+                    </div>
+
+
+
+                    <!-- AMOUNT PAID -->
+
+                    <div>
+
+                        <label for="amountPaid">
+                            Amount Paid
+                        </label>
+
+                        <input
+                            type="number"
+                            id="amountPaid"
+                            placeholder="Enter amount paid"
+                            min="0"
+                            oninput="calculateBalance()"
+                        >
+
+                    </div>
+
+
+
+                    <!-- BALANCE -->
+
+                    <div>
+
+                        <label for="balance">
+                            Balance
+                        </label>
+
+                        <input
+                            type="number"
+                            id="balance"
+                            readonly
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="form-buttons">
+
+                    <button
+                        class="save-btn"
+                        onclick="recordPayment()"
+                    >
+                        Record Payment
+                    </button>
+
+
+                    <button
+                        class="clear-btn"
+                        onclick="clearFeeForm()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FEE SUMMARY -->
+
+            <div class="fee-summary">
+
+
+                <div class="fee-card">
+
+                    <h3>
+                        Total Fees
+                    </h3>
+
+                    <p id="totalFeesDisplay">
+                        ₦0
+                    </p>
+
+                </div>
+
+
+
+                <div class="fee-card">
+
+                    <h3>
+                        Total Paid
+                    </h3>
+
+                    <p id="totalPaidDisplay">
+                        ₦0
+                    </p>
+
+                </div>
+
+
+
+                <div class="fee-card">
+
+                    <h3>
+                        Total Balance
+                    </h3>
+
+                    <p id="totalBalanceDisplay">
+                        ₦0
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PAYMENT TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Receipt No.
+                            </th>
+
+                            <th>
+                                Student
+                            </th>
+
+                            <th>
+                                Total Fee
+                            </th>
+
+                            <th>
+                                Paid
+                            </th>
+
+                            <th>
+                                Balance
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="feeTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- ATTENDANCE -->
+        <!-- ============================= -->
+
+        <section
+            id="attendance"
+            class="page hidden"
+        >
+
+            <h2>
+                Attendance Management
+            </h2>
+
+
+
+            <div class="section-box">
+
+
+                <div class="attendance-form">
+
+
+                    <!-- STUDENT -->
+
+                    <div>
+
+                        <label for="attendanceStudent">
+                            Student
+                        </label>
+
+                        <select
+                            id="attendanceStudent"
+                        >
+
+                            <option value="">
+                                Select student
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DATE -->
+
+                    <div>
+
+                        <label for="attendanceDate">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="attendanceDate"
+                        >
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    <div>
+
+                        <label for="attendanceStatus">
+                            Status
+                        </label>
+
+                        <select
+                            id="attendanceStatus"
+                        >
+
+                            <option value="">
+                                Select status
+                            </option>
+
+                            <option value="Present">
+                                Present
+                            </option>
+
+                            <option value="Absent">
+                                Absent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button
+                        class="save-btn"
+                        onclick="recordAttendance()"
+                    >
+                        Save Attendance
+                    </button>
+
+
+                    <button
+                        class="clear-btn"
+                        onclick="clearAttendanceForm()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ATTENDANCE SUMMARY -->
+
+            <div class="attendance-summary">
+
+
+                <div class="attendance-card">
+
+                    <h3>
+                        Total Records
+                    </h3>
+
+                    <p id="totalAttendance">
+                        0
+                    </p>
+
+                </div>
+
+
+
+                <div class="attendance-card">
+
+                    <h3>
+                        Present
+                    </h3>
+
+                    <p id="totalPresent">
+                        0
+                    </p>
+
+                </div>
+
+
+
+                <div class="attendance-card">
+
+                    <h3>
+                        Absent
+                    </h3>
+
+                    <p id="totalAbsent">
+                        0
+                    </p>
+
+                </div>
+
+
+
+                <div class="attendance-card">
+
+                    <h3>
+                        Attendance Rate
+                    </h3>
+
+                    <p id="attendanceRate">
+                        0%
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ATTENDANCE SEARCH -->
+
+            <div class="attendance-search">
+
+                <input
+                    type="text"
+                    id="attendanceSearch"
+                    placeholder="Search student..."
+                    onkeyup="displayAttendance()"
+                >
+
+            </div>
+
+
+
+            <!-- ATTENDANCE TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Class
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="attendanceTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- RESULTS -->
+        <!-- ============================= -->
+
+        <section id="results" class="page hidden">
+
+    <h2>Results Management</h2>
+
+    <div class="section-box">
+
+        <h2>Add Student Result</h2>
+
+        <div class="result-form">
+
+            <div>
+                <label for="resultStudent">
+                    Student
+                </label>
+
+                <select id="resultStudent">
+                    <option value="">
+                        Select student
+                    </option>
+                </select>
+            </div>
+
+
+            <div>
+                <label for="resultSubject">
+                    Subject
+                </label>
+
+                <select id="resultSubject">
+
+                    <option value="">
+                        Select subject
+                    </option>
+
+                    <option value="Mathematics">
+                        Mathematics
+                    </option>
+
+                    <option value="English">
+                        English
+                    </option>
+
+                    <option value="Basic Science">
+                        Basic Science
+                    </option>
+
+                    <option value="Social Studies">
+                        Social Studies
+                    </option>
+
+                    <option value="Computer Studies">
+                        Computer Studies
+                    </option>
+
+                    <option value="Civic Education">
+                        Civic Education
+                    </option>
+
+                    <option value="Agricultural Science">
+                        Agricultural Science
+                    </option>
+
+                    <option value="Physics">
+                        Physics
+                    </option>
+
+                    <option value="Chemistry">
+                        Chemistry
+                    </option>
+
+                    <option value="Biology">
+                        Biology
+                    </option>
+
+                </select>
+            </div>
+
+
+            <div>
+                <label for="testScore">
+                    Test Score
+                </label>
+
+                <input
+                    type="number"
+                    id="testScore"
+                    placeholder="0 - 30"
+                    min="0"
+                    max="30"
+                    oninput="calculateResult()"
+                >
+            </div>
+
+
+            <div>
+                <label for="examScore">
+                    Exam Score
+                </label>
+
+                <input
+                    type="number"
+                    id="examScore"
+                    placeholder="0 - 70"
+                    min="0"
+                    max="70"
+                    oninput="calculateResult()"
+                >
+            </div>
+
+
+            <div>
+                <label for="resultTotal">
+                    Total
+                </label>
+
+                <input
+                    type="number"
+                    id="resultTotal"
+                    readonly
+                >
+            </div>
+
+
+            <div>
+                <label for="resultGrade">
+                    Grade
+                </label>
+
+                <input
+                    type="text"
+                    id="resultGrade"
+                    readonly
+                >
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                class="save-btn"
+                onclick="addResult()"
+            >
+                Save Result
+            </button>
+
+            <button
+                class="clear-btn"
+                onclick="clearResultForm()"
+            >
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT SUMMARY -->
+
+    <div class="result-summary">
+
+        <div class="result-card">
+
+            <h3>Total Results</h3>
+
+            <p id="totalResults">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <h3>Passed</h3>
+
+            <p id="totalPassed">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <h3>Failed</h3>
+
+            <p id="totalFailed">
+                0
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="result-search">
+
+        <input
+            type="text"
+            id="resultSearch"
+            placeholder="Search student or subject..."
+            onkeyup="displayResults()"
+        >
+
+    </div>
+
+
+    <!-- RESULTS TABLE -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Student ID
+                    </th>
+
+                    <th>
+                        Student
+                    </th>
+
+                    <th>
+                        Class
+                    </th>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Test
+                    </th>
+
+                    <th>
+                        Exam
+                    </th>
+
+                    <th>
+                        Total
+                    </th>
+
+                    <th>
+                        Grade
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="resultsTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+            
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
